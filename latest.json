@@ -1,0 +1,48 @@
+{
+  "commit": "190c9f10859872613fd1bf5fe97138a3d3634af6",
+  "dependencies": {},
+  "dirty": false,
+  "entries": {
+    "samples": {
+      "api": {
+        "entry": -1,
+        "functions": 4,
+        "modules": [
+          {
+            "exports": [
+              {
+                "name": "circularCut",
+                "type": "(arg0: Array<number>, arg1: number) => number"
+              },
+              {
+                "name": "appendSample",
+                "type": "(arg0: Array<number>, arg1: number, arg2: number) => void"
+              },
+              {
+                "name": "average100",
+                "type": "(arg0: Array<number>) => number"
+              }
+            ],
+            "id": "samples.ts"
+          }
+        ],
+        "services": [],
+        "view": -1
+      },
+      "file": "samples.zx",
+      "interface": "samples.zx.d.ts",
+      "interface_sha256": "87c5a434b1577ce7da0993b2ea37acc9fa97ed629ec51114bb1c5aaa2683ae6d",
+      "kind": "library",
+      "sha256": "d88d5a59a96e52dac4622d94c1751809ab320225d333189fdb5023cc16414ce4",
+      "source": "samples.ts"
+    }
+  },
+  "format": 1,
+  "name": "ziran/statistics",
+  "toolchain": {
+    "commit": "729d38c37d32d2508a46aa01551d04629ce0c31f",
+    "compiler_sha256": "9e5a987985393a644c3b7581817c11b4aa3708e283c6c0fe6d95170ae169230a",
+    "repository": "ziran/tao",
+    "ziran_sha256": "840363c61122ea2f83415205eb6d8d645bb4adc4c9b4e738528b6a0136156308"
+  }
+}
