@@ -1,7 +1,7 @@
 {
   "format": 1,
   "name": "ziran/statistics",
-  "description": "Generic Tao statistics module for portable ZX applications.",
+  "description": "Averages and running samples of numbers.",
   "entries": {
     "samples": {
       "source": "samples.ts",
