@@ -1,4 +1,4 @@
-import { native } from "ziran/host";
+import { native } from "ziran";
 
 // Integer hundredths match persisted goal benchmarks without decimal drift.
 export const average100: (values: number[]) => number = native("statistics.average100");
