@@ -1,4 +1,0 @@
-{
-  "register": "zx_statistics_register",
-  "sources": ["native.c"]
-}

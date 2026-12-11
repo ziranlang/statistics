@@ -7,8 +7,5 @@
       "source": "samples.ts",
       "kind": "library"
     }
-  },
-  "hosts": {
-    "native": "native.json"
   }
 }
