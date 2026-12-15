@@ -2,12 +2,13 @@
   "format": 1,
   "name": "ziran/statistics",
   "license": "BSD-3-Clause",
-  "description": "Averages and running samples of numbers.",
+  "description": "Sample statistics, covariance, density kernels and MT19937.",
   "entries": {
     "samples": {
       "source": "samples.ts",
       "kind": "library"
     }
   },
+  "hosts": { "include": ["density.h", "moments.h", "mt19937.h"] },
   "assets": ["LICENSE"]
 }
