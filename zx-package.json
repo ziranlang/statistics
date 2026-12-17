@@ -1,5 +1,6 @@
 {
   "format": 1,
+  "imageFormat": "ZX01",
   "name": "ziran/statistics",
   "license": "BSD-3-Clause",
   "description": "Sample statistics, covariance, density kernels and MT19937.",
