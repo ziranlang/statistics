@@ -1,4 +1,5 @@
 #include <math.h>
+#include <stdio.h>
 #include <ziran_value.h>
 
 /* The exported functions mirror the historical native bindings one to one:
@@ -26,8 +27,9 @@ static zx_value argument_type(zx_value value) {
 static double element_number(zx_value values, double index, const char *function) {
   zx_value item = zxv_get(values, zxv_number(index));
   if (!zxv_is_number(item)) {
-    zx_value message = zxv_concat(zxv_string("bad argument #"), zxv_number(index + 1));
-    message = zxv_concat(message, zxv_string(" to '"));
+    char position[48];
+    snprintf(position, sizeof position, "bad argument #%.0f to '", index + 1);
+    zx_value message = zxv_string(position);
     message = zxv_concat(message, zxv_string(function));
     message = zxv_concat(message, zxv_string("' (number expected, got "));
     message = zxv_concat(message, argument_type(item));
