@@ -5,7 +5,7 @@
   "license": "BSD-3-Clause",
   "description": "Sample statistics, covariance, density kernels and MT19937.",
   "dependencies": {
-    "ziran/math": "d0e483cdb6ffb6358e36255282917dcc6c8f16fb"
+    "ziran/math": "a572e02a6288defb881e81949d90ef2b66434f63"
   },
   "entries": {
     "samples": {
