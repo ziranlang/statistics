@@ -4,12 +4,15 @@
   "name": "ziran/statistics",
   "license": "BSD-3-Clause",
   "description": "Sample statistics, covariance, density kernels and MT19937.",
+  "dependencies": {
+    "ziran/math": "d0e483cdb6ffb6358e36255282917dcc6c8f16fb"
+  },
   "entries": {
     "samples": {
       "source": "samples.ts",
       "kind": "library"
     }
   },
-  "hosts": { "include": ["density.h", "moments.h", "mt19937.h"] },
+  "hosts": { "include": ["density.h", "exact.h", "moments.h", "mt19937.h"] },
   "assets": ["LICENSE"]
 }
