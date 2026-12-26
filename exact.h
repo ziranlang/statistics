@@ -41,6 +41,20 @@ static inline ZiranPair ziran_sum_pair(ZiranSum *sum) {
 }
 
 static inline ZiranPair ziran_exact_sum(const double *x, size_t n) {
+  /* TwoSum certifies that no addition lost a bit. Replay in the wide
+   * accumulator on the first residual, overflow or nonfinite operand. */
+  double total = 0;
+  size_t exact = 0;
+  for (; exact < n; exact++) {
+    double next = total + x[exact], part = next - total;
+    if ((total - (next - part)) + (x[exact] - part) != 0) {
+      break;
+    }
+    total = next;
+  }
+  if (exact == n) {
+    return (ZiranPair){total, 0};
+  }
   ZiranSum sum;
   ziran_sum_init(&sum);
   double plain = 0;
@@ -59,6 +73,26 @@ static inline ZiranPair ziran_exact_mean(const double *x, size_t n) {
 /* The sum of (x - mx) * (y - my), rounded once. */
 static inline ZiranPair ziran_exact_product(const double *x, const double *y, size_t n,
                                             ZiranPair mx, ZiranPair my) {
+  /* Small fixed-point operands have exact products when each scaled
+   * integer fits in 26 bits. Keep each partial sum in the exact range. */
+  if (mx.high == 0 && mx.low == 0 && my.high == 0 && my.low == 0) {
+    double total = 0;
+    size_t i = 0;
+    for (; i < n; i++) {
+      double a = x[i] * 65536.0, b = y[i] * 65536.0;
+      if (!(fabs(a) <= 67108864 && fabs(b) <= 67108864) || a != floor(a) ||
+          b != floor(b)) {
+        break;
+      }
+      total += a * b;
+      if (fabs(total) >= 9007199254740992.0) {
+        break;
+      }
+    }
+    if (i == n) {
+      return (ZiranPair){total / 4294967296.0, 0};
+    }
+  }
   ZiranSum sum;
   ziran_sum_init(&sum);
   double plain = 0;
