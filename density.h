@@ -1,5 +1,6 @@
 #ifndef ZIRAN_STATISTICS_DENSITY_H
 #define ZIRAN_STATISTICS_DENSITY_H
+#include "../math/special.h"
 #include <math.h>
 #define ZIRAN_DENSITY_PI 3.14159265358979323846
 
@@ -62,10 +63,12 @@ static inline double ziran_kernel_quantile(int kind, double p) {
   if (p == .5) {
     return 0;
   }
-  // Invert the lower tail to avoid cancellation as p approaches one. Forty
-  // standard deviations covers even the smallest positive binary64 probability.
-  double target = p > .5 ? 1 - p : p, lo = kind == ZIRAN_KERNEL_GAUSSIAN ? -40 : -1,
-         hi = 0;
+  if (kind == ZIRAN_KERNEL_GAUSSIAN) {
+    double tail = p > .5 ? 1 - p : p;
+    double z = sqrt(2) * ziran_special_inverse_erfc(2 * tail);
+    return p > .5 ? z : -z;
+  }
+  double target = p > .5 ? 1 - p : p, lo = -1, hi = 0;
   for (int i = 0; i < 80; i++) {
     double mid = (lo + hi) * .5;
     if (mid == lo || mid == hi) {

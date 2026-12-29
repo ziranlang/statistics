@@ -10,3 +10,8 @@ arrays return -1); `appendSample` keeps a running sample array under a limit by
 appending, or shifting the oldest entry out once full; `circularCut` sorts a
 periodic series and returns the timestamp starting its longest empty arc, with
 -1 for wrap-around ties or too few samples.
+
+`density.h` uses the shared C99 inverse erfc in `ziran/math` for Gaussian
+quantiles. Reflecting the smaller tail before scaling it by two retains the
+input precision near zero and one. `NormalDist` and Gaussian kernel sampling
+use this same path.
