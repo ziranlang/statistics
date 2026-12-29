@@ -15,3 +15,9 @@ periodic series and returns the timestamp starting its longest empty arc, with
 quantiles. Reflecting the smaller tail before scaling it by two retains the
 input precision near zero and one. `NormalDist` and Gaussian kernel sampling
 use this same path.
+
+Bounded kernel sampling uses direct inverses for rectangular, triangular,
+parabolic and cosine densities. Quartic and triweight sampling uses three
+Halley steps on the integrated polynomial. Measuring probability from the
+nearer edge or the median preserves small tail probabilities and small
+quantiles. The SDK checks both limits in `tests/benchmarks/core/direct.c`.
